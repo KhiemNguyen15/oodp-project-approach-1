@@ -7,6 +7,7 @@ import com.oodp.registration.factory.GraderStudentCreator;
 import com.oodp.registration.factory.GraduateStudentCreator;
 import com.oodp.registration.factory.TeachingAssistantStudentCreator;
 import com.oodp.registration.factory.UndergraduateStudentCreator;
+import com.oodp.registration.gui.RegistrationGui;
 import com.oodp.registration.model.RegistrationModel;
 import com.oodp.registration.view.GraphicalTranscriptView;
 import com.oodp.registration.view.StatisticalTranscriptView;
@@ -15,12 +16,23 @@ import com.oodp.registration.view.TranscriptOutput;
 import com.oodp.registration.visitor.TuitionCalculatorVisitor;
 
 import java.math.BigDecimal;
+import java.awt.GraphicsEnvironment;
 
 public final class RegistrationApplication {
     private RegistrationApplication() {
     }
 
     public static void main(String[] args) {
+        boolean consoleRequested = args.length > 0 && "--console".equalsIgnoreCase(args[0]);
+        if (!consoleRequested && !GraphicsEnvironment.isHeadless()) {
+            RegistrationGui.launch();
+            return;
+        }
+
+        runConsoleDemo();
+    }
+
+    private static void runConsoleDemo() {
         RegistrationModel model = new RegistrationModel();
         RegistrationController controller = new RegistrationController(model);
 

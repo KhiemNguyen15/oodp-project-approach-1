@@ -13,16 +13,31 @@ Java implementation of the CS 4773 project using component-by-component developm
 mvn clean test
 ```
 
-## Run the demonstration
+## Run the GUI
 
 ```bash
 mvn package
 java -jar target/student-registration-system-1.0.0.jar
 ```
 
-The demonstration creates all four student types, receives grades through the simulated Canvas path,
-handles transcript requests from both Canvas and ASAP, displays all three transcript formats, prints a
-normal and honor-student transcript, and calculates tuition for every student type.
+The Swing application provides:
+
+- student selection for all four Factory Method student types;
+- student/Canvas and management/ASAP request paths;
+- textual, graphical, and statistical transcript displays;
+- an optional honor-student decorator;
+- tuition calculation through the visitor; and
+- grade entry through the simulated Canvas path.
+
+The graphical view is a responsive Swing bar chart rather than an ASCII-only chart.
+
+## Run the console demonstration
+
+```bash
+java -jar target/student-registration-system-1.0.0.jar --console
+```
+
+The application also selects the console demonstration automatically in a headless environment.
 
 ## Design-pattern mapping
 
@@ -74,6 +89,7 @@ src/main/java/com/oodp/registration/
 |-- decorator/   honor-student decorator
 |-- domain/      students, grades, and transcripts
 |-- factory/     Factory Method creators
+|-- gui/         Swing interface and graphical transcript chart
 |-- model/       MVC model
 |-- view/        textual, graphical, and statistical views
 `-- visitor/     tuition visitor

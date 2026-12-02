@@ -13,6 +13,7 @@ report. Add every later prompt, revision, elapsed time, and observation as devel
 
 1. `Can you help me with approach 2?`
 2. `Okay great. Make a branch on this repo and call it shruthi aproach two, and make it in Java [repository link]`
+3. `Can you help make a gui?`
 
 The second prompt initiated this implementation. The repository branch is named `shruthi-aproach-two`
 because Git branch names cannot contain spaces. The spelling follows the requested name.
@@ -27,6 +28,7 @@ because Git branch names cannot contain spaces. The spelling follows the request
 | 4 | Decorator | `TranscriptOutputDecorator`, `HonorStudentTranscriptDecorator` | `HonorStudentDecoratorTest` |
 | 5 | MVC | `RegistrationModel`, `RegistrationController`, and three views | `MvcIntegrationTest` |
 | 6 | Integration | `RegistrationApplication` | Executable JAR demonstration |
+| 7 | Swing GUI | `RegistrationGui`, `GradeChartPanel` | Component rendering test and executable GUI |
 
 ## Development metrics to maintain
 
@@ -35,6 +37,7 @@ Record these values during every future change instead of estimating them at the
 | Date | Part | Prompt or change | Time spent | Tests | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-02 | Initial implementation | User prompt 2 above | _Add measured team time_ | `mvn test` | Initial Java implementation |
+| 2026-12-02 | GUI | User prompt 3 above | _Add measured team time_ | `mvn test` | Swing controls and graphical chart |
 
 ## Assumptions requiring instructor or team confirmation
 
